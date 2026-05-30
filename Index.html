@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Feast Junction | Premium Dining Experience</title>
+    <style>
+        /* --- Reset & Core Styles --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --bg-color: #0b0c10;
+            --surface-color: #1f2833;
+            --primary-color: #c5a880;
+            --text-main: #ffffff;
+            --text-muted: #c5c6c7;
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* --- Header & Navigation --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(11, 12, 16, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(197, 168, 128, 0.2);
+        }
+
+        .navbar {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: var(--text-main);
+        }
+
+        .logo span {
+            color: var(--primary-color);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            font-size: 1rem;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .nav-btn {
+            background-color: var(--primary-color);
+            color: var(--bg-color);
+            padding: 0.6rem 1.5rem;
+            border-radius: 4px;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .nav-btn:hover {
+            background-color: #b3956b;
+            transform: translateY(-2px);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.8)), url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 2rem;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            letter-spacing: 2px;
+        }
+
+        .hero h1 span {
+            color: var(--primary-color);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin-bottom: 2rem;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: var(--bg-color);
+            padding: 0.8rem 2rem;
+            border-radius: 4px;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .btn-primary:hover {
+            background-color: #b3956b;
+        }
+
+        .btn-secondary {
+            border: 2px solid var(--text-main);
+            color: var(--text-main);
+            padding: 0.8rem 2rem;
+            border-radius: 4px;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--text-main);
+            color: var(--bg-color);
+        }
+
+        /* --- Menu Section --- */
+        .menu-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 6rem 2rem;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-title span {
+            color: var(--primary-color);
+        }
+
+        .section-subtitle {
+            color: var(--text-muted);
+            margin-bottom: 3rem;
+        }
+
+        .menu-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: 1px solid var(--primary-color);
+            color: var(--primary-color);
+            padding: 0.5rem 1.5rem;
+            cursor: pointer;
+            border-radius: 20px;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .tab-btn.active, .tab-btn:hover {
+            background-color: var(--primary-color);
+            color: var(--bg-color);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .menu-item {
+            background-color: var(--surface-color);
+            border-radius: 8px;
+            overflow: hidden;
+            text-align: left;
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            display: block;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        .menu-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .menu-info {
+            padding: 1.5rem;
+        }
+
+        .menu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .menu-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .menu-price {
+            color: var(--primary-color);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .menu-desc {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* --- Reservation Section --- */
+        .reservation-section {
+            background-color: var(--surface-color);
+            padding: 6rem 2rem;
+        }
+
+        .res-container {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .res-form {
+            margin-top: 2.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .res-form input, .res-form select, .res-form textarea {
+            width: 100%;
+            padding: 1rem;
+            background-color: var(--bg-color);
+            border: 1px solid rgba(197, 168, 128, 0.3);
+            border-radius: 4px;
+            color: var(--text-main);
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .res-form input:focus, .res-form select:focus, .res-form textarea:focus {
+            border-color: var(--primary-color);
+        }
+
+        .res-form button {
+            background-color: var(--primary-color);
+            color: var(--bg-color);
+            padding: 1rem;
+            border: none;
+            border-radius: 4px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .res-form button:hover {
+            background-color: #b3956b;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: #050608;
+            padding: 3rem 2rem;
+            text-align: center;
+            border-top: 1px solid rgba(197, 168, 128, 0.1);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* --- Mobile Responsive Layout --- */
+        @media (max-width: 768px) {
+            .nav-links, .nav-btn {
+                display: none;
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header & Navigation -->
+    <header>
+        nav class="navbar">
+            <div class="logo">The Feast<span>Junction</span></div>
+            <ul class="nav-links">
+                <li><a href="#">Home</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#reservation">Reservation</a></li>
+            </ul>
+            <a href="#reservation" class="nav-btn">Book Table</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Crafting <span>Memorable</span> Flavors</h1>
+        <p>Experience standard culinary art mixed with traditional warmth. Fresh ingredients, exquisite tastes, and an ambiance designed for your comfort.</p>
+        <div class="hero-btns">
+            <a href="#menu" class="btn-primary">View Menu</a>
+            <a href="#reservation" class="btn-secondary">Book a Table</a>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="menu-section" id="menu">
+        <h2 class="section-title">Our Culinary <span>Masterpieces</span></h2>
+        <p class="section-subtitle">Handcrafted dishes curated by top chefs</p>
+        
+        <div class="menu-tabs">
+            <button class="tab-btn active" onclick="filterMenu('all')">All</button>
+            <button class="tab-btn" onclick="filterMenu('mains')">Mains</button>
+            <button class="tab-btn" onclick="filterMenu('starters')">Starters</button>
+            <button class="tab-btn" onclick="filterMenu('desserts')">Desserts</button>
+        </div>
+
+        <div class="menu-grid" id="menu-container">
+            <!-- Item 1 (Main) -->
+            <div class="menu-item" data-category="mains">
+                <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=500&q=80" alt="Smoked BBQ Ribs" class="menu-img">
+                <div class="menu-info">
+                    <div class="menu-header">
+                        <span class="menu-name">Smoked BBQ Platters</span>
+                        <span class="menu-price">$24</span>
+                    </div>
+                    <p class="menu-desc">Slow-smoked premium meat glazed with our house-crafted rich hickory barbecue sauce.</p>
+                </div>
+            </div>
+
+            <!-- Item 2 (Starter) -->
+            <div class="menu-item" data-category="starters">
+                <img src="https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=500&q=80" alt="Pan-Seared Dumplings" class="menu-img">
+                <div class="menu-info">
+                    <div class="menu-header">
+                        <span class="menu-name">Crispy Dumplings</span>
+                        <span class="menu-price">$12</span>
+                    </div>
+                    <p class="menu-desc">Pan-seared artisanal dumplings stuffed with lightly seasoned minced greens and herbs.</p>
+                </div>
+            </div>
+
+            <!-- Item 3 (Main) -->
+            <div class="menu-item" data-category="mains">
+                <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=500&q=80" alt="Gourmet Pizza" class="menu-img">
+                <div class="menu-info">
+                    <div class="menu-header">
+                        <span class="menu-name">Truffle Mushroom Pizza</span>
+                        <span class="menu-price">$18</span>
+                    </div>
+                    <p class="menu-desc">Woodfired crust topped with rich truffle oil, wild mushrooms, and fresh molten mozzarella.</p>
+                </div>
+            </div>
+
+            <!-- Item 4 (Dessert) -->
+            <div class="menu-item" data-category="desserts">
+                <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=500&q=80" alt="Chocolate Fudge" class="menu-img">
+                <div class="menu-info">
+                    <div class="menu-header">
+                        <span class="menu-name">Lava Chocolate Fudge</span>
+                        <span class="menu-price">$9</span>
+                    </div>
+                    <p class="menu-desc">Warm, rich dark chocolate cake with a molten core, served with gourmet vanilla bean gelato.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reservation Section -->
+    <section class="reservation-section" id="reservation">
+        <div class="res-container">
+            <h2 class="section-title">Reserve A <span>Table</span></h2>
+            <p class="section-subtitle">Secure your slot to bypass lines and enjoy fine dining</p>
+            
+            <form class="res-form" onsubmit="handleReserve(event)">
+                <div class="form-row">
+                    <input type="text" placeholder="Your Name" required>
+                    <input type="email" placeholder="Email Address" required>
+                </div>
+                <div class="form-row">
+                    <input type="date" required>
+                    <select required>
+                        <option value="" disabled selected>Select Time Slot</option>
+                        <option>6:00 PM - 7:30 PM</option>
+                        <option>7:30 PM - 9:00 PM</option>
+                        <option>9:00 PM - 10:30 PM</option>
+                    </select>
+                </div>
+                <select required>
+                    <option value="" disabled selected>Number of Guests</option>
+                    <option>1 Person</option>
+                    <option>2 People</option>
+                    <option>3-4 People</option>
+                    <option>5+ People (Party)</option>
+                </select>
+                <textarea rows="4" placeholder="Any special requests or allergies?"></textarea>
+                <button type="submit">Confirm My Reservation</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 The Feast Junction. All rights reserved. Made with passion for food lovers.</p>
+    </footer>
+
+    <!-- JavaScript For Interactivity -->
+    <script>
+        // Menu Category Filtering Logic
+        function filterMenu(category) {
+            // Update active tab styling
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // Filter the items
+            const items = document.querySelectorAll('.menu-item');
+            items.forEach(item => {
+                if (category === 'all' || item.getAttribute('data-category') === category) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        // Reservation Form Submission Handler
+        function handleReserve(event) {
+            event.preventDefault();
+            alert("✨ Success! Your reservation request has been received. We look forward to hosting you!");
+            event.target.reset();
+        }
+    </script>
+</body>
+</html>
